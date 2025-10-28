@@ -1,0 +1,226 @@
+:root{
+  /* Updated Color Palette */
+  --bg-dark: #07091C;
+  --card-light: #ffffff;
+  --accent-blue: #0ea5e9; /* Sky Blue */
+  --accent-purple: #8b5cf6; /* Violet */
+  --muted: #9aa3b2;
+
+  /* Glassmorphism settings */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-blur: 15px; /* Increased blur for more impact */
+  --glass-border: rgba(255, 255, 255, 0.15); /* Stronger border */
+  --glow-shadow: 0 0 40px rgba(139, 92, 246, 0.5); /* Soft, subtle glow */
+}
+
+/* --- GLOBAL & COSMIC BACKGROUND --- */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;overflow:hidden;}
+
+body{
+  display:flex;align-items:center;justify-content:center;
+  color:var(--card-light);
+  padding:24px;
+  background: var(--bg-dark);
+  
+  /* Wawo Background Animation */
+  background: radial-gradient(circle at center, #1b0a33 0%, var(--bg-dark) 100%);
+  animation: cosmic-shift 30s infinite alternate;
+}
+
+@keyframes cosmic-shift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* --- MAIN CONTAINER (GLASS MORPHISM) --- */
+.container{
+  width:100%;
+  max-width:1050px; /* Slightly wider */
+  /* Glassmorphism effect */
+  background:var(--glass-bg); 
+  border-radius:20px; /* More rounded */
+  padding:30px; /* More padding */
+  box-shadow:0 20px 50px rgba(0,0,0,0.7); /* Deep shadow for floating effect */
+  display:grid;
+  grid-template-columns:1fr 300px; /* Slimmer sidebar */
+  gap:30px;
+  border:2px solid var(--glass-border); /* Thicker border */
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all 0.3s ease; /* For smooth responsiveness */
+}
+
+/* RESPONSIVENESS: Grid switches to single column on smaller screens */
+@media (max-width:900px){ 
+  .container{
+    grid-template-columns:1fr;
+    max-width:600px;
+    padding: 20px;
+    height: auto;
+    overflow-y: auto; /* Allow scrolling on small screens */
+  } 
+}
+
+/* --- MAIN CARD & QUOTE BOX --- */
+.main-card{padding:0;border-radius:12px;background:transparent}
+
+.header h1{margin:6px 0 0;font-size:clamp(20px, 3vw, 28px);}
+.header small{display:block;color:var(--muted);font-weight: 600;letter-spacing: 1px;}
+
+.quote-box{
+  margin-top:40px; 
+  padding:40px; /* More padding for spacious feel */
+  border-radius:16px;
+  background:rgba(0,0,0,0.1); 
+  border:1px solid rgba(255,255,255,0.08);
+  position: relative; 
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s ease;
+}
+.quote-box:hover {
+    box-shadow: var(--glow-shadow); /* Glow on hover */
+}
+
+/* Giant background quote mark */
+.quote-box::before {
+  content: '“'; /* Changed to opening quote mark */
+  position: absolute;
+  top: -15px; /* Moved up */
+  left: 10px;
+  font-size: 200px; /* Larger */
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.08); /* Slightly more visible */
+  line-height: 0.8;
+  pointer-events: none;
+  z-index: 0;
+}
+.quote-text{
+  font-size:clamp(20px,2.8vw,32px); /* Larger, more impactful text */
+  line-height:1.5; 
+  margin:0;
+  font-weight:400; /* Lighter weight is more modern */
+  z-index: 1; 
+  position: relative; 
+}
+.quote-author{
+  font-size:16px; 
+  color:var(--accent-blue); /* Distinct color for author */
+  margin-top:24px; 
+  text-align: right; 
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- BUTTONS & CONTROLS --- */
+.controls{
+  display:flex;
+  gap:12px; /* Increased gap */
+  align-items:center;
+  margin-top:30px; 
+  flex-wrap:wrap;
+  justify-content: space-between;
+}
+.secondary-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  /* Glass button style */
+  background:rgba(255,255,255,0.08); 
+  border:1px solid var(--glass-border);
+  color:var(--card-light);
+  padding:12px 20px; 
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition: all 0.3s ease; /* Slower transition for smoothness */
+}
+.btn:hover{
+  transform:scale(1.05); /* Zoom on hover for "wawo" feel */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5); 
+}
+
+.btn.primary{
+  background:linear-gradient(45deg,var(--accent-purple),var(--accent-blue));
+  border:0;
+}
+.btn.primary:hover{
+  transform:scale(1.05);
+  box-shadow: var(--glow-shadow); /* Purple glow on primary button */
+}
+.btn.ghost{
+  background:transparent;
+  border:1px solid var(--glass-border);
+}
+.btn.ghost:hover{
+  background:rgba(255,255,255,0.15); /* More visible hover flash */
+}
+
+/* --- SIDEBAR & SETTINGS --- */
+.side{
+  padding:20px;
+  border-radius:16px;
+  background:rgba(0,0,0,0.1);
+  border:1px solid rgba(255,255,255,0.05);
+}
+.side-title{margin:0 0 16px 0;font-size:20px;font-weight: 700; color: var(--accent-blue);}
+.side-sub{margin-top:24px;font-size:18px;border-bottom: 1px solid rgba(255,255,255,0.1);}
+
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px;font-weight: 500;}
+
+/* Custom styles for select and range inputs */
+select{
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background-color: rgba(0,0,0,0.4);
+  color: var(--card-light);
+  border-radius: 10px;
+  appearance: none;
+  font-weight: 500;
+  transition: border-color 0.3s ease;
+}
+select:focus {
+    border-color: var(--accent-purple);
+    outline: none;
+}
+select,input[type=range]{width:100%;margin-bottom:16px}
+.range-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+.saved-list{
+  max-height:250px;
+  overflow-y:auto; /* Only Y axis scroll */
+  padding:10px 0;
+}
+/* Scrollbar styles for better aesthetics */
+.saved-list::-webkit-scrollbar { width: 6px; }
+.saved-list::-webkit-scrollbar-thumb { background-color: var(--accent-purple); border-radius: 3px; }
+.saved-list::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+
+.saved-item{
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  background:rgba(255,255,255,0.05);
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+.saved-item:hover {
+    background:rgba(255,255,255,0.1);
+}
+.saved-item small{color:var(--muted)}
+
+/* --- UTILITY & FOOTER --- */
+.actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.footer{font-size:13px;color:var(--muted);margin-top:24px;border-top: 1px solid rgba(255,255,255,0.05);padding-top: 16px;}
+.muted{color:var(--muted);font-size:13px}
+
+/* loader */
+.loader{display:inline-block;width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,0.2);border-top-color:var(--accent-purple);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

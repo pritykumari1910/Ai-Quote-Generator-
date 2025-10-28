@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Quote Generator — Prity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" role="application" aria-label="AI Quote Generator">
+    <main class="main-card">
+      <header class="header">
+        <div>
+          <small class="muted">AI Quote Generator</small>
+          <h1>Inspire — Create — Share</h1>
+        </div>
+        <div class="made">Made with ❤️</div>
+      </header>
+
+      <section id="quoteBox" class="quote-box" aria-live="polite">
+        <p id="quoteText" class="quote-text">
+          Click <strong>New Quote</strong> to fetch a fresh one, or try <strong>AI Generate</strong> to make one up.
+        </p>
+        <p id="quoteAuthor" class="quote-author">— Unknown</p>
+      </section>
+
+      <div class="controls">
+        <button id="newQuote" class="btn primary">New Quote</button>
+        
+        <div class="secondary-controls">
+          <button id="aiQuote" class="btn">AI Generate</button>
+          <button id="copyQuote" class="btn ghost">Copy</button>
+          <button id="tweetQuote" class="btn ghost">Tweet</button>
+        </div>
+        <div id="loading" class="loading" hidden><span class="loader"></span></div>
+      </div>
+
+      <div class="actions">
+        <button id="saveQuote" class="btn">Save to Library</button>
+        <button id="clearSaved" class="btn ghost">Clear Library</button>
+        <button id="speech" class="btn ghost">Read Aloud</button>
+      </div>
+
+      <p class="footer">Tip: AI Generate uses OpenAI through a local Node.js server — safe & private!</p>
+    </main>
+
+    <aside class="side">
+      <h2 class="side-title">Settings</h2>
+      <label for="tone">AI Tone</label>
+      <select id="tone">
+        <option value="inspirational">Inspirational</option>
+        <option value="funny">Funny</option>
+        <option value="philosophical">Philosophical</option>
+        <option value="short">Short</option>
+      </select>
+
+      <label for="length">Length</label>
+      <input id="length" type="range" min="5" max="40" value="16" />
+      <div class="range-labels"><span>Short</span><span>Long</span></div>
+
+      <h3 class="side-sub">Library</h3>
+      <div class="saved-list" id="savedList"><div class="muted">No saved quotes yet.</div></div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
